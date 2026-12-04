@@ -27,7 +27,7 @@ header {background:#fff;}
   .tag{max-width:48%;}
   #screen{min-width:0;}
 }
-.feedback p, .guide-item .why {white-space:pre-line;overflow-wrap:break-word;}
+.feedback p {white-space:pre-line;overflow-wrap:break-word;}
 .feedback p, .guide-item p {line-height:1.6;}
 @media (max-width:740px) {
   nav button,.filters button,.prayer button {min-height:44px;}
@@ -79,9 +79,11 @@ header {background:#fff;}
   margin-bottom: 0;
 }
 
-.why .source {
+.why p.source {
   font-size: 0.85rem;
   color: #626c61;
+  line-height: 1.5;
+  margin-top: 14px;
 }
 
 /* Adaptación para celulares */
@@ -143,7 +145,7 @@ header {background:#fff;}
   margin-bottom: 8px;
 }
 
-.study-explanation .why {
+.guide-item .study-explanation .why {
   margin-top: 0;
   font-weight: 400;
 }
@@ -562,7 +564,7 @@ function formatWhy(s) {
   return esc(s).replace(
     /&lt;(\/?(?:p|ul|ol|li|strong|em|b|i))&gt;/g,
     '<$1>'
-  );
+  ).replace(/<p><em>Fundamento doctrinal:/g, '<p class="source"><em>Fundamento doctrinal:');
 }
 function group(id){return Math.floor((id-1)/8)}
 function navigate(view){state.view=view;save();render(true)}
@@ -582,7 +584,7 @@ function quiz(){const r=state.run;if(r.finished)return results();
  return '<section class="card"><div class="qmeta"><span class="number-label">'+icon('pencil')+'Pregunta '+(r.index+1)+' de '+r.ids.length+'</span><span class="tag">'+groups[group(q.n)]+'</span></div><h2 tabindex="-1">'+esc(q.q)+'</h2><p class="hint">Elige una de las cuatro respuestas.</p><div class="answers">'+buttons+'</div>'+feedback+'<div class="panel-foot"><button class="primary" data-action="'+(r.submitted?'next':'check')+'" '+(r.selected===null?'disabled':'')+'>'+(r.submitted?(r.index===r.ids.length-1?'Ver mi resultado':'Siguiente pregunta'):'Comprobar respuesta')+'</button></div></section>';
 }
 function results(){const r=state.run;return '<section class="card"><span class="eyebrow">MI PRÁCTICA</span><h2 tabindex="-1">Práctica terminada</h2><p class="countdown">'+(r.ids.length-r.errors.length)+' / '+r.ids.length+'</p><p>Respuestas correctas en esta ronda.</p><p class="result-note">'+(r.errors.length?'Puedes volver a intentar las preguntas que te costaron.':'¡Recordaste todas las respuestas de esta ronda!')+'</p><div class="result-actions">'+(r.errors.length?'<button class="primary" data-action="retry">Repasar mis errores ('+r.errors.length+')</button>':'')+'<button class="secondary" data-action="restart">Practicar las 32 preguntas</button></div></section>'}
-function guide(){return '<section class="card"><span class="eyebrow">TEMARIO 1</span><h2 tabindex="-1">Mi guía de estudio</h2><p class="hint">Abre una pregunta para leer la respuesta del temario y su explicación.</p><div class="filters">'+['Todo','1–8','9–16','17–24','25–32'].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'" class="'+(filter===i-1?'active':'')+'">'+v+'</button>').join('')+'</div>'+questions.filter(q=>filter===-1||group(q.n)===filter).map(q=>'<details class="guide-item"><summary>'+q.n+'. '+esc(q.q)+'</summary><p class="literal">'+esc(q.a)+'</p><div class="why">'+formatWhy(q.why)+'</div></details>').join('')+'<div class="result-actions"><button class="primary" data-action="guide-practice">Practicar '+(filter===-1?'las 32 preguntas':'este bloque')+'</button></div></section>'}
+function guide(){return '<section class="card"><span class="eyebrow">TEMARIO 1</span><h2 tabindex="-1">Mi guía de estudio</h2><p class="hint">Aprende la respuesta destacada de cada pregunta. Las explicaciones y los fundamentos doctrinales te ayudarán a comprender mejor tu fe, pero no necesitas memorizarlos.</p><div class="filters">'+['Todo','1–8','9–16','17–24','25–32'].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'" class="'+(filter===i-1?'active':'')+'">'+v+'</button>').join('')+'</div>'+questions.filter(q=>filter===-1||group(q.n)===filter).map(q=>'<details class="guide-item"><summary>'+q.n+'. '+esc(q.q)+'</summary><div class="study-answer"><span class="study-label">Respuesta que debes aprender</span><p class="literal">'+esc(q.a)+'</p></div><div class="study-explanation"><span class="study-explanation-label">Para comprender mejor</span><div class="why">'+formatWhy(q.why)+'</div></div></details>').join('')+'<div class="result-actions"><button class="primary" data-action="guide-practice">Practicar '+(filter===-1?'las 32 preguntas':'este bloque')+'</button></div></section>'}
 function oral(){return '<section class="card"><span class="eyebrow">PUNTO 33 · PRÁCTICA ORAL</span><h2 tabindex="-1">Ángel de mi Guarda, Ave María y Padre Nuestro</h2><p class="hint">Elige una oración. Léela en voz alta, oculta el texto e intenta rezarla de memoria. Puedes usar la versión que aprendiste en tu parroquia.</p>'+prayers.map(([name,body,why],i)=>'<details class="prayer"><summary>'+name+(state.prayed.includes(i)?' ✓':'')+'</summary><p>'+why+'</p><button class="secondary" data-reveal="'+i+'" aria-expanded="false">Mostrar oración</button><p id="prayer-'+i+'" hidden>'+esc(body)+'</p><div><button class="primary" data-oral="'+i+'" '+(state.prayed.includes(i)?'disabled':'')+'>'+(state.prayed.includes(i)?'Practicada':'Ya la practiqué')+'</button></div></details>').join('')+'</section>'}
 function render(focus=false){screen.innerHTML=state.view==='guide'?guide():state.view==='prayers'?oral():quiz();sidebar();if(focus){const h=screen.querySelector('h2');h.focus({preventScroll:true});screen.scrollIntoView({block:'start',behavior:'instant'})}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
