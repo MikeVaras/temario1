@@ -27,6 +27,14 @@ header {background:#fff;}
   .tag{max-width:48%;}
   #screen{min-width:0;}
 }
+.feedback p, .guide-item .why {white-space:pre-line;overflow-wrap:break-word;}
+.feedback p, .guide-item p {line-height:1.6;}
+@media (max-width:740px) {
+  nav button,.filters button,.prayer button {min-height:44px;}
+  .choice {width:100%;min-height:52px;}
+  .choice span:nth-child(2) {min-width:0;overflow-wrap:break-word;}
+  .feedback {scroll-margin-top:12px;}
+}
 </style>
   
 </head>
@@ -37,9 +45,9 @@ header {background:#fff;}
 </main><footer class="wrap signature"><p>Catequesis familiar parroquial · Primera Comunión · Catequista Mike</p></footer><script>const questions = [
   {
     "n": 1,
-    "q": "¿En dónde se encuentra la revelación de Dios?",
-    "a": "En la Biblia que nos narra las palabras y los hechos necesarios para la salvación.",
-    "why": "Al leer la Biblia conocemos lo que Dios dijo e hizo por nosotros. La Iglesia también transmite su Palabra por la Tradición.",
+    "q": "¿Dónde encontramos por escrito la revelación de Dios?",
+    "a": "En la Biblia, que nos narra las palabras y los hechos necesarios para la salvación.",
+    "why": "En la Biblia leemos, por ejemplo, cómo Jesús perdonó y enseñó a perdonar. Los apóstoles también transmitieron de viva voz lo que recibieron de Él. Esa enseñanza sigue viva en la Iglesia por la Sagrada Tradición.",
     "wrong": [
       "En un libro dedicado solo a las costumbres de un pueblo.",
       "En los cuentos que las personas inventan sobre el futuro.",
@@ -48,9 +56,9 @@ header {background:#fff;}
   },
   {
     "n": 2,
-    "q": "¿Qué quiere decir que la Biblia es inspirada?",
-    "a": "Que los hombres escribieron lo que Dios les comunico",
-    "why": "El Espíritu Santo guio a quienes escribieron la Biblia. Cada uno usó sus propias palabras para comunicar lo que Dios quería enseñarnos.",
+    "q": "¿Qué quiere decir que la Biblia está inspirada por Dios?",
+    "a": "Que sus autores escribieron lo que Dios les comunicó.",
+    "why": "El Espíritu Santo guio a los autores de la Biblia para que escribieran lo que Dios quiso comunicarnos. Cada autor usó sus propias palabras. Por eso, en la misma Biblia encontramos relatos, cartas y hasta oraciones en forma de poema.",
     "wrong": [
       "Que todos sus autores escribieron con el mismo estilo y las mismas palabras.",
       "Que sus autores solo contaron lo que imaginaron.",
@@ -60,8 +68,8 @@ header {background:#fff;}
   {
     "n": 3,
     "q": "¿Qué es la historia de la salvación?",
-    "a": "Es la historia de lo que Dios ha hecho y hace por salvar al hombre.",
-    "why": "Salvarnos es rescatarnos del pecado y llevarnos a vivir con Dios. Jesús está en el centro de esa historia.",
+    "a": "Es la historia de lo que Dios ha hecho y sigue haciendo para salvarnos.",
+    "why": "Dios llamó a Abrahán, liberó a su pueblo de la esclavitud y envió a su Hijo. Jesús, al morir y resucitar, nos abrió el camino a la vida eterna. Tú también formas parte de esta historia: Jesús te llama a seguirlo.",
     "wrong": [
       "Es la lista de todos los reyes que han gobernado un país.",
       "Es el relato de cómo se construyó el primer templo.",
@@ -71,8 +79,8 @@ header {background:#fff;}
   {
     "n": 4,
     "q": "¿Quién es Dios?",
-    "a": "Dios es un ser espiritual, todopoderoso, creador, salvador eterno, infinitamente bueno, dueño y señor de todas las cosas.",
-    "why": "Dios nos creó y nos ama. Jesús nos enseña que podemos acercarnos a Él y llamarlo Padre.",
+    "a": "Dios es espíritu, es eterno y todopoderoso. Es nuestro Creador y Salvador, infinitamente bueno y Señor de todas las cosas.",
+    "why": "Dios existe desde siempre. A Él le debemos la vida y todo lo bueno que hemos recibido. Jesús nos dio a conocer al Padre y nos enseñó a hablarle con la confianza de un hijo.",
     "wrong": [
       "Es el primero de los ángeles y tiene un poder limitado.",
       "Es un rey que vivió hace mucho tiempo y dejó de existir.",
@@ -83,7 +91,7 @@ header {background:#fff;}
     "n": 5,
     "q": "¿Cómo descubrimos la existencia de Dios?",
     "a": "Descubrimos la existencia de Dios por lo que Él ha hecho.",
-    "why": "Una semilla que crece y el orden de las estrellas nos invitan a pensar en quien les dio la existencia.",
+    "why": "Al ver cómo una semilla se convierte en un árbol, podemos preguntarnos de dónde vienen la vida y el orden de la naturaleza. Al pensar en las cosas que existen, nuestra razón puede llegar a conocer a su Creador.",
     "wrong": [
       "Solo si logramos verlo con nuestros ojos.",
       "Contando cuántas personas entran a un templo.",
@@ -92,9 +100,9 @@ header {background:#fff;}
   },
   {
     "n": 6,
-    "q": "¿Qué quiere decir que Dios es todo poderoso?",
-    "a": "Que con su poder hace todo lo bueno",
-    "why": "Dios tiene poder para crear y dar vida. Siempre obra con bondad y amor.",
+    "q": "¿Qué quiere decir que Dios es todopoderoso?",
+    "a": "Que todo lo puede y siempre obra el bien.",
+    "why": "Cuando nosotros queremos hacer algo bueno, a veces nos faltan fuerzas. Dios tiene poder para cumplir todo lo que promete. La resurrección de Jesús nos muestra que su poder llega incluso más allá de la muerte.",
     "wrong": [
       "Que necesita ayuda para crear algo nuevo.",
       "Que puede hacer el bien únicamente cuando se lo pedimos.",
@@ -105,7 +113,7 @@ header {background:#fff;}
     "n": 7,
     "q": "¿Qué quiere decir que Dios es creador?",
     "a": "Que todo lo hizo de la nada.",
-    "why": "Para hacer una mesa, necesitamos madera. Dios dio la existencia a todas las cosas sin necesitar materiales.",
+    "why": "Un carpintero necesita madera para hacer una mesa. Dios, en cambio, dio la existencia a todo, incluso a la madera y al árbol del que viene. A eso nos referimos cuando decimos que creó de la nada.",
     "wrong": [
       "Que encontró el mundo terminado y le puso nombre.",
       "Que ordenó materiales que existían antes que Él.",
@@ -115,8 +123,8 @@ header {background:#fff;}
   {
     "n": 8,
     "q": "¿Por qué nos creó Dios?",
-    "a": "Para participar de su vida, imitando a su hijo Jesucristo",
-    "why": "Jesús nos muestra cómo vivir como hijos de Dios. Lo imitamos, por ejemplo, cuando perdonamos de corazón.",
+    "a": "Para que participemos de su vida e imitemos a su Hijo Jesucristo.",
+    "why": "Dios te creó por amor y quiere que compartas su vida. Jesús te enseña a vivir como hijo de Dios: cuando perdonas, ayudas o compartes de corazón, aprendes a amar como Él.",
     "wrong": [
       "Para que cada persona busque ser más importante que las demás.",
       "Para ganar premios por todo lo que hacemos.",
@@ -126,8 +134,8 @@ header {background:#fff;}
   {
     "n": 9,
     "q": "¿Qué es el hombre?",
-    "a": "Es un ser creado a imagen y semejanza de Dios, compuesto de cuerpo y alma",
-    "why": "Cada persona puede conocer y amar a Dios. Por eso todas las personas merecen respeto, también las más pequeñas.",
+    "a": "Es un ser creado a imagen y semejanza de Dios, compuesto de cuerpo y alma.",
+    "why": "Con tu cuerpo puedes darle la mano a alguien que necesita ayuda. Gracias a tu alma espiritual puedes comprender lo que le pasa y elegir ayudarlo por amor. Tu cuerpo y tu alma forman una sola persona, querida por Dios.",
     "wrong": [
       "Es un ángel que toma prestado un cuerpo.",
       "Es únicamente un cuerpo que cambia al crecer.",
@@ -136,9 +144,9 @@ header {background:#fff;}
   },
   {
     "n": 10,
-    "q": "¿Qué son los Ángeles?",
-    "a": "Seres espirituales creados por Dios para adorarlo y servirle como mensajeros",
-    "why": "Ángel significa mensajero. Por ejemplo, el ángel Gabriel anunció a María que sería la madre de Jesús.",
+    "q": "¿Qué son los ángeles?",
+    "a": "Son seres espirituales creados por Dios para adorarlo y servirle como mensajeros.",
+    "why": "Los ángeles son seres espirituales: pueden conocer y amar, y carecen de cuerpo. Sirven a Dios de distintas maneras. Por ejemplo, el ángel Gabriel llevó a María el anuncio de que sería la madre de Jesús.",
     "wrong": [
       "Personas que recibieron alas al morir.",
       "Figuras inventadas para decorar las iglesias.",
@@ -147,9 +155,9 @@ header {background:#fff;}
   },
   {
     "n": 11,
-    "q": "¿Qué son los Ángeles de la guarda?",
-    "a": "Son los encargados de cuidarnos a cada uno de nosotros.",
-    "why": "Dios nos confía a su cuidado. Puedes pedirle a tu ángel de la guarda que te acompañe y te ayude a elegir el bien.",
+    "q": "¿Quiénes son los ángeles de la guarda?",
+    "a": "Son los ángeles encargados de cuidar a cada uno de nosotros.",
+    "why": "Dios confía a sus ángeles la misión de cuidarnos y guiarnos hacia Él. Puedes pedir a tu ángel de la guarda que te ayude a elegir el bien. La decisión de hacerlo sigue siendo tuya.",
     "wrong": [
       "Son los que toman todas las decisiones por nosotros.",
       "Son los que anuncian la hora de cada celebración.",
@@ -158,9 +166,9 @@ header {background:#fff;}
   },
   {
     "n": 12,
-    "q": "¿Qué es la Gracia?",
-    "a": "Es la presencia de Dios en el alma,",
-    "why": "La gracia es un regalo de Dios. Por ella nos hace participar de su vida y nos ayuda a amar como Jesús.",
+    "q": "¿Qué es la gracia santificante?",
+    "a": "Es el don de Dios que nos hace participar de su vida.",
+    "why": "En el Bautismo recibimos un regalo que nadie podría ganar por sus propias fuerzas: Dios nos hace participar de su vida. A ese regalo lo llamamos gracia santificante. Dios también nos da su ayuda para elegir el bien cada día.",
     "wrong": [
       "Es la habilidad de contar algo divertido.",
       "Es un premio que ganamos por tener buenas notas.",
@@ -170,8 +178,8 @@ header {background:#fff;}
   {
     "n": 13,
     "q": "¿Qué es una tentación?",
-    "a": "Una invitación al mal",
-    "why": "Sentir ganas de copiar en un examen es una tentación. Todavía puedes elegir hacer tu propio trabajo.",
+    "a": "Es una invitación al mal.",
+    "why": "Imagina que ves las respuestas de un compañero y sientes ganas de copiar. En ese momento todavía puedes elegir. Si apartas la mirada y haces tu propio trabajo, has vencido la tentación.",
     "wrong": [
       "Una falta que ya cometimos al elegir el mal.",
       "Una buena costumbre que practicamos cada día.",
@@ -181,8 +189,8 @@ header {background:#fff;}
   {
     "n": 14,
     "q": "¿Qué es el pecado?",
-    "a": "Es una ofensa a Dios",
-    "why": "Cuando elegimos libremente algo malo, herimos nuestra amistad con Dios. Podemos pedirle perdón y reparar el daño.",
+    "a": "Es una ofensa a Dios.",
+    "why": "Si dices una mentira a propósito, haces daño a quien confió en ti y ofendes a Dios, que te llama a decir la verdad. Puedes reconocer lo que hiciste, pedir perdón y reparar el daño diciendo la verdad.",
     "wrong": [
       "Es cualquier accidente que nos pasa sin querer.",
       "Es sentir tristeza cuando algo nos preocupa.",
@@ -191,20 +199,20 @@ header {background:#fff;}
   },
   {
     "n": 15,
-    "q": "¿Cuántos grados de pecado existen?",
-    "a": "Dos: Pecado original y pecado personal",
-    "why": "El temario distingue el pecado original, que heredamos, del personal, que cometemos. Si hablamos de gravedad, un pecado personal puede ser mortal o venial.",
+    "q": "¿Qué diferencia hay entre el pecado original y el pecado personal?",
+    "a": "El pecado original lo heredamos. El pecado personal lo cometemos nosotros.",
+    "why": "Adán y Eva desobedecieron a Dios. Como consecuencia, nacemos privados de la gracia que Dios les había dado. El Bautismo borra en nosotros el pecado original. Un pecado personal, en cambio, supone una decisión propia.",
     "wrong": [
-      "Uno: solo el pecado que los demás pueden ver.",
-      "Tres: pecado de niño, de joven y de adulto.",
-      "Cuatro: uno por cada estación del año."
+      "El original es el primer pecado que comete cada niño.",
+      "El original se comete a solas y el personal, delante de los demás.",
+      "El original se comete con palabras y el personal, con obras."
     ]
   },
   {
     "n": 16,
-    "q": "¿En qué consistió el pecado original?",
-    "a": "En la desobediencia y soberbia de Adán y Eva",
-    "why": "Adán y Eva desconfiaron de Dios y eligieron desobedecerlo. El Bautismo borra el pecado original en nosotros.",
+    "q": "¿En qué consistió el primer pecado de Adán y Eva?",
+    "a": "En la desobediencia y la soberbia de Adán y Eva.",
+    "why": "Adán y Eva desconfiaron de la bondad de Dios y quisieron decidir por sí mismos lo que estaba bien y lo que estaba mal. La desobediencia comenzó en su corazón, cuando prefirieron su propio juicio a la palabra de Dios.",
     "wrong": [
       "En olvidar el nombre que dieron a los animales.",
       "En trabajar para cuidar el jardín.",
@@ -213,20 +221,20 @@ header {background:#fff;}
   },
   {
     "n": 17,
-    "q": "¿Cuáles son los pecados personales?",
-    "a": "Pecado venial, pecado Mortal y pecado de Omisión",
-    "why": "Una omisión es dejar de hacer el bien que debías y podías hacer. Según su gravedad, también una omisión puede ser venial o mortal.",
+    "q": "Según su gravedad, ¿cómo puede ser un pecado personal?",
+    "a": "Puede ser mortal o venial.",
+    "why": "El pecado venial hiere nuestra amistad con Dios. Para que un pecado sea mortal, se deben dar juntas tres condiciones: que se trate de algo grave, que la persona sepa que es grave y que lo elija libremente. También puedes pecar por omisión cuando dejas de hacer un bien que debías y podías hacer.",
     "wrong": [
-      "Las enfermedades, los accidentes y los olvidos involuntarios.",
-      "La tentación, el cansancio y la tristeza.",
-      "Solo las faltas que alguien más llega a descubrir."
+      "Puede ser original o personal.",
+      "Puede ser público o secreto.",
+      "Puede ser de palabra o de obra."
     ]
   },
   {
     "n": 18,
     "q": "¿Qué es un vicio?",
-    "a": "Es un hábito malo, adquirido por la repetición de actos",
-    "why": "Si alguien miente una y otra vez, puede acostumbrarse a mentir. Decir la verdad cada día le ayuda a cambiar ese hábito.",
+    "a": "Es un mal hábito que se adquiere al repetir actos malos.",
+    "why": "Quien miente una y otra vez para evitar un regaño puede acabar mintiendo por costumbre. Así se forma un vicio. Para cambiarlo puede empezar por decir la verdad la próxima vez que se equivoque, aunque le cueste.",
     "wrong": [
       "Es una buena costumbre que nos acerca a Dios.",
       "Es una tarea que resulta difícil la primera vez.",
@@ -235,9 +243,9 @@ header {background:#fff;}
   },
   {
     "n": 19,
-    "q": "¿Qué oraciones se le rezan a la virgen María?",
-    "a": "El Ave María y La Salve",
-    "why": "En el Ave María decimos «ruega por nosotros». Le pedimos a la madre de Jesús que rece por nosotros.",
+    "q": "¿Qué dos oraciones rezamos a la Virgen María?",
+    "a": "El Ave María y la Salve.",
+    "why": "En el Ave María decimos «ruega por nosotros». En la Salve llamamos a María «Madre de misericordia». Con ambas oraciones acudimos a la madre de Jesús y le pedimos que interceda por nosotros ante su Hijo.",
     "wrong": [
       "El Padre Nuestro y el Credo.",
       "El Gloria al Padre y el Santo.",
@@ -246,9 +254,9 @@ header {background:#fff;}
   },
   {
     "n": 20,
-    "q": "¿Qué es la Conciencia?",
-    "a": "Es la voz espiritual de Dios, que nos indica el bien que debemos de hacer y el mal que debemos de evitar.",
-    "why": "La conciencia te ayuda a reconocer lo bueno y lo malo de una decisión. Por ejemplo, te recuerda que debes devolver lo que encontraste.",
+    "q": "¿Qué es la conciencia moral?",
+    "a": "Es el juicio que nos ayuda a reconocer el bien que debemos hacer y el mal que debemos evitar.",
+    "why": "Si encuentras una moneda que acabas de ver caer del bolsillo de un compañero, tu conciencia te ayuda a reconocer que debes devolvérsela. Jesús nos enseña a formar la conciencia para reconocer el bien y elegirlo.",
     "wrong": [
       "Es el deseo de hacer siempre lo más fácil.",
       "Es la opinión de quien habla más fuerte.",
@@ -258,8 +266,8 @@ header {background:#fff;}
   {
     "n": 21,
     "q": "¿Qué es la fe?",
-    "a": "Es aceptar las verdades que Dios nos ha revelado y que la iglesia nos enseña",
-    "why": "Tener fe es confiar en Dios y creer lo que nos da a conocer. María confió en Él cuando escuchó el anuncio del ángel.",
+    "a": "Es creer en Dios y aceptar las verdades que Él nos ha revelado y que la Iglesia nos enseña.",
+    "why": "María creyó lo que Dios le anunció por medio del ángel, aun antes de ver cómo se cumpliría. Así vivimos la fe: confiamos en Dios y acogemos como verdadero lo que nos revela, porque Él es digno de confianza.",
     "wrong": [
       "Es pensar que todos nuestros deseos se cumplirán.",
       "Es aceptar solo las cosas que podemos tocar.",
@@ -269,8 +277,8 @@ header {background:#fff;}
   {
     "n": 22,
     "q": "¿Qué es la virtud de la esperanza?",
-    "a": "Es aceptar y confiar en las promesas de salvación que Dios nos ha hecho.",
-    "why": "Por la esperanza confiamos en que Dios nos ayuda a llegar al cielo. Podemos pedirle ayuda incluso en un día difícil.",
+    "a": "Es confiar en las promesas de salvación que Dios nos ha hecho.",
+    "why": "La esperanza cristiana tiene una meta: vivir para siempre con Dios. Si un día vuelves a cometer una falta que querías corregir, puedes pedir perdón y empezar de nuevo, confiando en la ayuda que Jesús te ofrece.",
     "wrong": [
       "Es esperar que las dificultades desaparezcan por sí solas.",
       "Es creer que siempre ganaremos lo que queremos.",
@@ -281,7 +289,7 @@ header {background:#fff;}
     "n": 23,
     "q": "¿En dónde está presente Dios?",
     "a": "En el cielo, en la tierra y en todo lugar, especialmente en el corazón de los hombres que lo aman.",
-    "why": "Puedes hablar con Dios en la iglesia, en casa o camino a la escuela. Él te escucha donde estés.",
+    "why": "Dios está presente en todas partes y sostiene la vida de cada criatura. Por eso puedes hablarle en la iglesia, en casa o camino a la escuela. Además, cuando vives en gracia, Dios habita en ti de una manera especial.",
     "wrong": [
       "Solo en el templo cuando se celebra la Misa.",
       "Únicamente en los lugares donde hay silencio.",
@@ -290,9 +298,9 @@ header {background:#fff;}
   },
   {
     "n": 24,
-    "q": "¿Cuántos y cuáles son los Dones del espíritu santo?",
-    "a": "Son 7\n1) Don de Sabiduría\n2) Don de entendimiento\n3) Don de consejo\n4) Don de fortaleza\n5) Don de piedad\n6) Don de ciencia\n7) Don de temor de Dios.",
-    "why": "Los dones nos ayudan a seguir al Espíritu Santo. El consejo nos ayuda a elegir bien y la fortaleza, a hacerlo aunque cueste.",
+    "q": "¿Cuántos y cuáles son los dones del Espíritu Santo?",
+    "a": "Son siete:\n1. Don de sabiduría.\n2. Don de entendimiento.\n3. Don de consejo.\n4. Don de fortaleza.\n5. Don de piedad.\n6. Don de ciencia.\n7. Don de temor de Dios.",
+    "why": "El Espíritu Santo nos da estos siete dones para que aprendamos a seguirlo:\n1. La sabiduría nos ayuda a mirar la vida como Dios la ve y a amar lo que Él ama.\n2. El entendimiento nos ayuda a comprender mejor lo que Dios nos enseña.\n3. El consejo nos ayuda a elegir el bien cuando dudamos qué hacer.\n4. La fortaleza nos da valor para hacer el bien, aunque nos cueste.\n5. La piedad nos mueve a tratar a Dios como Padre y a los demás como hermanos.\n6. La ciencia nos ayuda a reconocer en las cosas creadas la bondad de su Creador.\n7. El temor de Dios nos mueve a respetarlo y a evitar el pecado porque lo amamos.",
     "wrong": [
       "Son tres: fe, esperanza y caridad.",
       "Son cuatro: prudencia, justicia, fortaleza y templanza.",
@@ -302,8 +310,8 @@ header {background:#fff;}
   {
     "n": 25,
     "q": "¿Qué es el cielo?",
-    "a": "Es la participación gozosa y eterna de Dios",
-    "why": "El cielo es vivir para siempre con Dios y compartir su alegría. Jesús quiere que estemos con Él.",
+    "a": "Es participar para siempre de la vida y la alegría de Dios.",
+    "why": "El cielo es la alegría de vivir para siempre con Dios y verlo tal como es. Cuando Jesús habla de la casa de su Padre, nos ayuda a entender que quiere que estemos con Él para siempre.",
     "wrong": [
       "Es el espacio donde se mueven las nubes.",
       "Es un descanso que dura solo unos días.",
@@ -313,8 +321,8 @@ header {background:#fff;}
   {
     "n": 26,
     "q": "¿Quiénes van al cielo?",
-    "a": "Todos los que van al cielo y mueren unidos a la gracia santificante",
-    "why": "Morir en gracia significa llegar al final de la vida en amistad con Dios. Él nos llama a todos a esa amistad.",
+    "a": "Todos los que mueren en gracia de Dios.",
+    "why": "Morir en gracia santificante significa morir en amistad con Dios. Si la persona todavía necesita purificación, Dios la prepara para entrar en la alegría del cielo. A esa purificación la llamamos purgatorio.",
     "wrong": [
       "Solo las personas que nunca han tenido que pedir perdón.",
       "Solo quienes han enseñado catequesis.",
@@ -323,9 +331,9 @@ header {background:#fff;}
   },
   {
     "n": 27,
-    "q": "¿Qué camino nos propone Dios para salvarnos?",
-    "a": "Los diez mandamientos",
-    "why": "Los mandamientos nos enseñan a amar a Dios y al prójimo. Cumplirlos es una manera concreta de seguir a Jesús.",
+    "q": "¿Qué mandamientos nos propone Dios para seguir su camino?",
+    "a": "Los diez mandamientos.",
+    "why": "Jesús resumió los mandamientos en el amor a Dios y al prójimo. Por ejemplo, cuando dices la verdad, cumples un mandamiento y cuidas a quien confía en ti. Jesús mismo nos da la gracia para vivir lo que nos pide.",
     "wrong": [
       "Los días de la semana.",
       "Los nombres de los apóstoles.",
@@ -335,8 +343,8 @@ header {background:#fff;}
   {
     "n": 28,
     "q": "¿Cuáles son los mandamientos de la ley de Dios?",
-    "a": "1) Amarás a Dios sobre todas las cosas.\n2) No tomarás el nombre de Dios en Vano.\n3) Santificarás las fiestas.\n4) Honrarás a tu padre y a tu madre.\n5) No matarás.\n6) No cometerás actos impuros.\n7) No robarás.\n8) No dirás falsos testimonios ni mentirás.\n9) No consentirás pensamientos ni deseos impuros.\n10) No codiciarás los bienes ajenos.",
-    "why": "El primero nos pide amar a Dios sobre todas las cosas. Los tres primeros hablan de nuestro amor a Dios y los otros siete, del amor al prójimo.",
+    "a": "1. Amarás a Dios sobre todas las cosas.\n2. No tomarás el nombre de Dios en vano.\n3. Santificarás las fiestas.\n4. Honrarás a tu padre y a tu madre.\n5. No matarás.\n6. No cometerás actos impuros.\n7. No robarás.\n8. No dirás falsos testimonios ni mentiras.\n9. No consentirás pensamientos ni deseos impuros.\n10. No codiciarás los bienes ajenos.",
+    "why": "Para recordarlos, piensa en dos grupos. Los tres primeros nos enseñan a amar a Dios. Los otros siete nos enseñan a amar al prójimo: comienzan en casa, al honrar a nuestros padres, y nos piden respetar la vida, la verdad y lo que pertenece a los demás.",
     "wrong": [
       "Dar de comer al hambriento, dar de beber al sediento, vestir al desnudo, acoger al peregrino, visitar al enfermo, visitar al preso y enterrar a los muertos.",
       "Enseñar al que no sabe, dar buen consejo, corregir al que se equivoca, perdonar, consolar, tener paciencia y rezar por los vivos y los difuntos.",
@@ -346,8 +354,8 @@ header {background:#fff;}
   {
     "n": 29,
     "q": "¿Qué es una virtud?",
-    "a": "Es un hábito bueno adquirido por la repetición de actos o por don de Dios",
-    "why": "Una virtud nos ayuda a elegir el bien con más facilidad. Practicas la paciencia al esperar tu turno sin empujar.",
+    "a": "Es un hábito bueno que adquirimos al repetir actos buenos o que recibimos como don de Dios.",
+    "why": "Esperar tu turno una vez es un acto bueno. Cuando aprendes a hacerlo con constancia, incluso si tienes prisa, creces en paciencia. Así se ejercitan las virtudes humanas. Hay también virtudes que recibimos de Dios, como la fe, la esperanza y la caridad.",
     "wrong": [
       "Es una mala costumbre que repetimos sin corregirla.",
       "Es una medalla que se entrega al final de un curso.",
@@ -356,9 +364,9 @@ header {background:#fff;}
   },
   {
     "n": 30,
-    "q": "Menciona algunas virtudes",
-    "a": "Humildad, Largueza, Castidad, Paciencia, Templanza, Caridad, Diligencia",
-    "why": "Largueza quiere decir generosidad. La practicas cuando compartes de buena gana algo tuyo con quien lo necesita.",
+    "q": "¿Cuáles son algunos ejemplos de virtudes?",
+    "a": "Humildad, largueza, castidad, paciencia, templanza, caridad y diligencia.",
+    "why": "Vives la humildad al reconocer un error. Practicas la largueza, que significa generosidad, al compartir algo tuyo de buena gana. Y ejercitas la diligencia cuando empiezas a tiempo una tarea y la haces con cuidado.",
     "wrong": [
       "Soberbia, avaricia, ira y envidia.",
       "Alegría, sorpresa, miedo y tristeza.",
@@ -368,8 +376,8 @@ header {background:#fff;}
   {
     "n": 31,
     "q": "¿Cuáles son los siete pecados capitales?",
-    "a": "Soberbia, Avaricia, Lujuria, Ira, Gula, Envidia, Pereza",
-    "why": "Se llaman capitales porque de ellos nacen otras faltas. Por ejemplo, la envidia puede llevarnos a hablar mal de alguien.",
+    "a": "Soberbia, avaricia, lujuria, ira, gula, envidia y pereza.",
+    "why": "Se llaman capitales porque de ellos pueden nacer otras faltas. Por ejemplo, si alguien alimenta la envidia porque un amigo ganó un partido, puede acabar hablando mal de él. Reconocer esa envidia a tiempo le ayuda a elegir cómo actuar.",
     "wrong": [
       "Humildad, largueza, castidad, paciencia, templanza, caridad y diligencia.",
       "Sabiduría, entendimiento, consejo, fortaleza, ciencia, piedad y temor de Dios.",
@@ -379,8 +387,8 @@ header {background:#fff;}
   {
     "n": 32,
     "q": "¿Cuáles son las virtudes contra los pecados capitales?",
-    "a": "Contra la:\nSoberbia      Humildad\nAvaricia      Largueza\nLujuria       Castidad\nIra           Paciencia\nGula          Templanza\nEnvidia       Caridad\nPereza        Diligencia",
-    "why": "Cada pareja muestra una virtud que puedes practicar. Si sientes envidia porque un amigo ganó, la caridad te ayuda a alegrarte por él.",
+    "a": "Contra la soberbia, humildad.\nContra la avaricia, largueza.\nContra la lujuria, castidad.\nContra la ira, paciencia.\nContra la gula, templanza.\nContra la envidia, caridad.\nContra la pereza, diligencia.",
+    "why": "Cada pareja te da una acción para practicar. Ante la ira, la paciencia te ayuda a calmarte antes de hablar. Ante la avaricia, la generosidad te mueve a compartir. Y ante la envidia, la caridad te permite felicitar a un amigo y alegrarte de verdad por él.",
     "wrong": [
       "Soberbia con envidia, avaricia con gula, lujuria con ira, ira con pereza, gula con soberbia, envidia con avaricia y pereza con lujuria.",
       "Soberbia con orgullo, avaricia con egoísmo, lujuria con caprichos, ira con rencor, gula con excesos, envidia con celos y pereza con descuido.",
@@ -405,7 +413,7 @@ function icon(name){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 
 const groups=['Dios y su Palabra','La creación y el pecado','Nuestra vida de fe','Mandamientos y virtudes'];
 const symbols=['book','leaf','heart','sun','cross'];
 const prayers=[
- ['Ángel de mi Guarda','Ángel de mi Guarda,\ndulce compañía;\nno me desampares\nni de noche, ni de día.\nNo me dejes solo\nque me perdería.\nHasta que amanezca\nen los brazos\nde Jesús, José y María.\nAmen.','Pides a tu ángel que te cuide y te acompañe.'],
+ ['Ángel de mi Guarda','Ángel de mi Guarda,\ndulce compañía;\nno me desampares\nni de noche, ni de día.\nNo me dejes solo\nque me perdería.\nHasta que amanezca\nen los brazos\nde Jesús, José y María.\nAmén.','Pides a tu ángel que te cuide y te acompañe.'],
  ['Ave María','Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres y bendito es el fruto de tu vientre, Jesús.\n\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.','Saludas a María y le pides que rece por ti.'],
  ['Padre Nuestro','Padre nuestro, que estás en el cielo, santificado sea tu nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo.\n\nDanos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación y líbranos del mal. Amén.','Jesús nos enseñó a llamar Padre a Dios. Fíjate en que pedimos pan y perdón para todos.']
 ];
@@ -437,8 +445,8 @@ function quiz(){const r=state.run;if(r.finished)return results();
  const feedback=r.submitted?'<div class="feedback '+(right?'':'review')+'" role="status" tabindex="-1"><strong>'+(right?'¡Acertaste!':'Vamos a repasarlo')+'</strong>'+(!right?'<p>La respuesta del temario es la <b>'+String.fromCharCode(65+r.order.indexOf(0))+'</b>.</p>':'')+'<p>'+esc(q.why)+'</p></div>':'';
  return '<section class="card"><div class="qmeta"><span class="number-label">'+icon('pencil')+'Pregunta '+(r.index+1)+' de '+r.ids.length+'</span><span class="tag">'+groups[group(q.n)]+'</span></div><h2 tabindex="-1">'+esc(q.q)+'</h2><p class="hint">Elige una de las cuatro respuestas.</p><div class="answers">'+buttons+'</div>'+feedback+'<div class="panel-foot"><button class="primary" data-action="'+(r.submitted?'next':'check')+'" '+(r.selected===null?'disabled':'')+'>'+(r.submitted?(r.index===r.ids.length-1?'Ver mi resultado':'Siguiente pregunta'):'Comprobar respuesta')+'</button></div></section>';
 }
-function results(){const r=state.run;return '<section class="card"><span class="eyebrow">MI PRÁCTICA</span><h2 tabindex="-1>Práctica terminada</h2><p class="countdown">'+(r.ids.length-r.errors.length)+' / '+r.ids.length+'</p><p>Respuestas correctas en esta ronda.</p><p class="result-note">'+(r.errors.length?'Puedes volver a intentar las preguntas que te costaron.':'¡Recordaste todas las respuestas de esta ronda!')+'</p><div class="result-actions">'+(r.errors.length?'<button class="primary" data-action="retry">Repasar mis errores ('+r.errors.length+')</button>':'')+'<button class="secondary" data-action="restart">Practicar las 32 preguntas</button></div></section>'}
-function guide(){return '<section class="card"><span class="eyebrow">TEMARIO 1</span><h2 tabindex="-1>Mi guía de estudio</h2><p class="hint">Abre una pregunta para leer la respuesta del temario y su explicación.</p><div class="filters">'+['Todo','1–8','9–16','17–24','25–32'].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'" class="'+(filter===i-1?'active':'')+'">'+v+'</button>').join('')+'</div>'+questions.filter(q=>filter===-1||group(q.n)===filter).map(q=>'<details class="guide-item"><summary>'+q.n+'. '+esc(q.q)+'</summary><p class="literal">'+esc(q.a)+'</p><p class="why">'+esc(q.why)+'</p></details>').join('')+'<div class="result-actions"><button class="primary" data-action="guide-practice">Practicar '+(filter===-1?'las 32 preguntas':'este bloque')+'</button></div></section>'}
+function results(){const r=state.run;return '<section class="card"><span class="eyebrow">MI PRÁCTICA</span><h2 tabindex="-1">Práctica terminada</h2><p class="countdown">'+(r.ids.length-r.errors.length)+' / '+r.ids.length+'</p><p>Respuestas correctas en esta ronda.</p><p class="result-note">'+(r.errors.length?'Puedes volver a intentar las preguntas que te costaron.':'¡Recordaste todas las respuestas de esta ronda!')+'</p><div class="result-actions">'+(r.errors.length?'<button class="primary" data-action="retry">Repasar mis errores ('+r.errors.length+')</button>':'')+'<button class="secondary" data-action="restart">Practicar las 32 preguntas</button></div></section>'}
+function guide(){return '<section class="card"><span class="eyebrow">TEMARIO 1</span><h2 tabindex="-1">Mi guía de estudio</h2><p class="hint">Abre una pregunta para leer la respuesta del temario y su explicación.</p><div class="filters">'+['Todo','1–8','9–16','17–24','25–32'].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'" class="'+(filter===i-1?'active':'')+'">'+v+'</button>').join('')+'</div>'+questions.filter(q=>filter===-1||group(q.n)===filter).map(q=>'<details class="guide-item"><summary>'+q.n+'. '+esc(q.q)+'</summary><p class="literal">'+esc(q.a)+'</p><p class="why">'+esc(q.why)+'</p></details>').join('')+'<div class="result-actions"><button class="primary" data-action="guide-practice">Practicar '+(filter===-1?'las 32 preguntas':'este bloque')+'</button></div></section>'}
 function oral(){return '<section class="card"><span class="eyebrow">PUNTO 33 · PRÁCTICA ORAL</span><h2 tabindex="-1">Ángel de mi Guarda, Ave María y Padre Nuestro</h2><p class="hint">Elige una oración. Léela en voz alta, oculta el texto e intenta rezarla de memoria. Puedes usar la versión que aprendiste en tu parroquia.</p>'+prayers.map(([name,body,why],i)=>'<details class="prayer"><summary>'+name+(state.prayed.includes(i)?' ✓':'')+'</summary><p>'+why+'</p><button class="secondary" data-reveal="'+i+'" aria-expanded="false">Mostrar oración</button><p id="prayer-'+i+'" hidden>'+esc(body)+'</p><div><button class="primary" data-oral="'+i+'" '+(state.prayed.includes(i)?'disabled':'')+'>'+(state.prayed.includes(i)?'Practicada':'Ya la practiqué')+'</button></div></details>').join('')+'</section>'}
 function render(focus=false){screen.innerHTML=state.view==='guide'?guide():state.view==='prayers'?oral():quiz();sidebar();if(focus){const h=screen.querySelector('h2');h.focus({preventScroll:true});screen.scrollIntoView({block:'start',behavior:'instant'})}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
