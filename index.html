@@ -35,6 +35,71 @@ header {background:#fff;}
   .choice span:nth-child(2) {min-width:0;overflow-wrap:break-word;}
   .feedback {scroll-margin-top:12px;}
 }
+/* Formato responsive de las explicaciones catequéticas */
+
+.why {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.feedback .why,
+.guide-item .why {
+  margin-top: 10px;
+}
+
+.feedback .why strong,
+.guide-item .why strong {
+  display: inline;
+  margin: 0;
+  font-weight: 700;
+}
+
+.why p {
+  margin: 10px 0;
+}
+
+.why ul,
+.why ol {
+  margin: 10px 0;
+  padding-inline-start: 1.5em;
+}
+
+.why li {
+  margin: 6px 0;
+}
+
+.why em {
+  font-style: italic;
+}
+
+.why p:last-child {
+  margin-bottom: 0;
+}
+
+.why .source {
+  font-size: 0.85rem;
+  color: #626c61;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 525px) {
+  .why {
+    line-height: 1.55;
+  }
+
+  .why ul,
+  .why ol {
+    padding-inline-start: 1.2em;
+  }
+
+  .why li {
+    margin: 5px 0;
+  }
+}
 </style>
   
 </head>
@@ -45,9 +110,9 @@ header {background:#fff;}
 </main><footer class="wrap signature"><p>Catequesis familiar parroquial · Primera Comunión · Catequista Mike</p></footer><script>const questions = [
   {
     "n": 1,
-    "q": "¿Dónde encontramos por escrito la revelación de Dios?",
-    "a": "En la Biblia, que nos narra las palabras y los hechos necesarios para la salvación.",
-    "why": "En la Biblia leemos, por ejemplo, cómo Jesús perdonó y enseñó a perdonar. Los apóstoles también transmitieron de viva voz lo que recibieron de Él. Esa enseñanza sigue viva en la Iglesia por la Sagrada Tradición.",
+    "q": "¿Dónde encontramos por escrito la Revelación divina?",
+    "a": "En la Biblia, llamada Sagrada Escritura, que nos narra las palabras y los hechos necesarios para la salvación.",
+    "why": "<p>Dios nos ha transmitido su Revelación de dos maneras:</p><ul><li><strong>Sagrada Escritura:</strong> es la Palabra de Dios puesta por escrito bajo la inspiración del Espíritu Santo.</li><li><strong>Sagrada Tradición:</strong> es la Palabra de Dios transmitida de viva voz por Jesucristo y los apóstoles, conservada fielmente por la Iglesia a través de los siglos.</li></ul><p>Ambas constituyen un único depósito de la fe. La Revelación pública quedó concluida con la muerte del último apóstol.</p><p>El <strong>Magisterio de la Iglesia</strong> tiene la misión de custodiar, interpretar y enseñar fielmente esta Revelación, sin añadir nuevas verdades reveladas.</p><p><em>Fundamento doctrinal: 2 Tesalonicenses 2,15; 1 Timoteo 6,20; Concilio de Trento, sesión IV; Concilio Vaticano I, Dei Filius, cap. II, y Pastor aeternus, cap. IV; Catecismo Mayor de san Pío X, parte quinta, cap. I; CIC 66, 80–87.</em></p>",
     "wrong": [
       "En un libro dedicado solo a las costumbres de un pueblo.",
       "En los cuentos que las personas inventan sobre el futuro.",
@@ -428,6 +493,12 @@ let filter=-1,canSave=true;
 const screen=document.getElementById('screen');
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{canSave=false}}
 function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+function formatWhy(s) {
+  return esc(s).replace(
+    /&lt;(\/?(?:p|ul|ol|li|strong|em|b|i))&gt;/g,
+    '<$1>'
+  );
+}
 function group(id){return Math.floor((id-1)/8)}
 function navigate(view){state.view=view;save();render(true)}
 function start(ids,mode){state.run=session(ids,mode);navigate('quiz')}
@@ -442,11 +513,11 @@ function quiz(){const r=state.run;if(r.finished)return results();
  const q=questions[r.ids[r.index]-1],opts=[q.a,...q.wrong],right=r.selected===0;
  const buttons=r.order.map((value,pos)=>{const status=r.submitted?(value===0?'correct':value===r.selected?'incorrect':''):value===r.selected?'selected':'';
  return '<button type="button" class="choice '+status+'" data-choice="'+value+'" aria-pressed="'+(value===r.selected)+'" '+(r.submitted?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(opts[value])+'</span>'+(status==='correct'?'<span class="state" aria-label="Correcta">✓</span>':status==='incorrect'?'<span class="state" aria-label="Para repasar">×</span>':'')+'</button>'}).join('');
- const feedback=r.submitted?'<div class="feedback '+(right?'':'review')+'" role="status" tabindex="-1"><strong>'+(right?'¡Acertaste!':'Vamos a repasarlo')+'</strong>'+(!right?'<p>La respuesta del temario es la <b>'+String.fromCharCode(65+r.order.indexOf(0))+'</b>.</p>':'')+'<p>'+esc(q.why)+'</p></div>':'';
+ const feedback=r.submitted?'<div class="feedback '+(right?'':'review')+'" role="status" tabindex="-1"><strong>'+(right?'¡Acertaste!':'Vamos a repasarlo')+'</strong>'+(!right?'<p>La respuesta del temario es la <b>'+String.fromCharCode(65+r.order.indexOf(0))+'</b>.</p>':'')+'<div class="why">'+formatWhy(q.why)+'</div></div>':'';
  return '<section class="card"><div class="qmeta"><span class="number-label">'+icon('pencil')+'Pregunta '+(r.index+1)+' de '+r.ids.length+'</span><span class="tag">'+groups[group(q.n)]+'</span></div><h2 tabindex="-1">'+esc(q.q)+'</h2><p class="hint">Elige una de las cuatro respuestas.</p><div class="answers">'+buttons+'</div>'+feedback+'<div class="panel-foot"><button class="primary" data-action="'+(r.submitted?'next':'check')+'" '+(r.selected===null?'disabled':'')+'>'+(r.submitted?(r.index===r.ids.length-1?'Ver mi resultado':'Siguiente pregunta'):'Comprobar respuesta')+'</button></div></section>';
 }
 function results(){const r=state.run;return '<section class="card"><span class="eyebrow">MI PRÁCTICA</span><h2 tabindex="-1">Práctica terminada</h2><p class="countdown">'+(r.ids.length-r.errors.length)+' / '+r.ids.length+'</p><p>Respuestas correctas en esta ronda.</p><p class="result-note">'+(r.errors.length?'Puedes volver a intentar las preguntas que te costaron.':'¡Recordaste todas las respuestas de esta ronda!')+'</p><div class="result-actions">'+(r.errors.length?'<button class="primary" data-action="retry">Repasar mis errores ('+r.errors.length+')</button>':'')+'<button class="secondary" data-action="restart">Practicar las 32 preguntas</button></div></section>'}
-function guide(){return '<section class="card"><span class="eyebrow">TEMARIO 1</span><h2 tabindex="-1">Mi guía de estudio</h2><p class="hint">Abre una pregunta para leer la respuesta del temario y su explicación.</p><div class="filters">'+['Todo','1–8','9–16','17–24','25–32'].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'" class="'+(filter===i-1?'active':'')+'">'+v+'</button>').join('')+'</div>'+questions.filter(q=>filter===-1||group(q.n)===filter).map(q=>'<details class="guide-item"><summary>'+q.n+'. '+esc(q.q)+'</summary><p class="literal">'+esc(q.a)+'</p><p class="why">'+esc(q.why)+'</p></details>').join('')+'<div class="result-actions"><button class="primary" data-action="guide-practice">Practicar '+(filter===-1?'las 32 preguntas':'este bloque')+'</button></div></section>'}
+function guide(){return '<section class="card"><span class="eyebrow">TEMARIO 1</span><h2 tabindex="-1">Mi guía de estudio</h2><p class="hint">Abre una pregunta para leer la respuesta del temario y su explicación.</p><div class="filters">'+['Todo','1–8','9–16','17–24','25–32'].map((v,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'" class="'+(filter===i-1?'active':'')+'">'+v+'</button>').join('')+'</div>'+questions.filter(q=>filter===-1||group(q.n)===filter).map(q=>'<details class="guide-item"><summary>'+q.n+'. '+esc(q.q)+'</summary><p class="literal">'+esc(q.a)+'</p><div class="why">'+formatWhy(q.why)+'</div></details>').join('')+'<div class="result-actions"><button class="primary" data-action="guide-practice">Practicar '+(filter===-1?'las 32 preguntas':'este bloque')+'</button></div></section>'}
 function oral(){return '<section class="card"><span class="eyebrow">PUNTO 33 · PRÁCTICA ORAL</span><h2 tabindex="-1">Ángel de mi Guarda, Ave María y Padre Nuestro</h2><p class="hint">Elige una oración. Léela en voz alta, oculta el texto e intenta rezarla de memoria. Puedes usar la versión que aprendiste en tu parroquia.</p>'+prayers.map(([name,body,why],i)=>'<details class="prayer"><summary>'+name+(state.prayed.includes(i)?' ✓':'')+'</summary><p>'+why+'</p><button class="secondary" data-reveal="'+i+'" aria-expanded="false">Mostrar oración</button><p id="prayer-'+i+'" hidden>'+esc(body)+'</p><div><button class="primary" data-oral="'+i+'" '+(state.prayed.includes(i)?'disabled':'')+'>'+(state.prayed.includes(i)?'Practicada':'Ya la practiqué')+'</button></div></details>').join('')+'</section>'}
 function render(focus=false){screen.innerHTML=state.view==='guide'?guide():state.view==='prayers'?oral():quiz();sidebar();if(focus){const h=screen.querySelector('h2');h.focus({preventScroll:true});screen.scrollIntoView({block:'start',behavior:'instant'})}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
